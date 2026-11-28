@@ -16,6 +16,7 @@ import FieldVerifyModal from "@/components/FieldVerifyModal";
 import MrvReportModal from "@/components/MrvReportModal";
 import AdminConsole from "@/components/AdminConsole";
 import ProposalCopyPanel from "@/components/ProposalCopyPanel";
+import TutorialModal from "@/components/TutorialModal";
 import {
   Trees,
   Leaf,
@@ -29,6 +30,7 @@ import {
   Settings,
   LayoutDashboard,
   ClipboardCopy,
+  BookOpen,
 } from "lucide-react";
 
 const API_BASE =
@@ -49,6 +51,7 @@ export default function HomePage() {
   const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<"dashboard" | "admin" | "proposal">("dashboard");
   const [activeRole, setActiveRole] = useState<UserRole>("State Admin");
+  const [tutorialOpen, setTutorialOpen] = useState(false);
 
   const fetchAll = useCallback(async () => {
     try {
@@ -237,6 +240,18 @@ export default function HomePage() {
               <option value="Beat Officer">Role: Beat Officer</option>
               <option value="External Auditor">Role: External Auditor</option>
             </select>
+
+            <a
+              href="#tutorial"
+              onClick={(e) => {
+                e.preventDefault();
+                setTutorialOpen(true);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#1e3328] bg-[#101b15] text-xs font-medium text-emerald-200 hover:border-emerald-500 hover:text-emerald-50"
+            >
+              <BookOpen className="w-3.5 h-3.5 text-emerald-400" />
+              Tutorial
+            </a>
 
             <button
               type="button"
@@ -556,6 +571,65 @@ export default function HomePage() {
         summary={mrvSummary}
         onClose={() => setReportOpen(false)}
       />
+
+      <TutorialModal
+        open={tutorialOpen}
+        onClose={() => setTutorialOpen(false)}
+      />
+
+      <footer className="mt-10 border-t border-[#1e3328] bg-[#070d0a] px-4 sm:px-6 py-6 text-xs text-emerald-200/70 no-print">
+        <div className="max-w-7xl mx-auto space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="font-semibold text-emerald-100">
+                AranyaPulse — NESFIC-D-15 Forest &amp; Plantation Biomass &amp; Carbon MRV (Assam, India)
+              </p>
+              <p className="text-[11px] text-emerald-300/80 mt-0.5">
+                Lead Applicant: <strong className="text-emerald-200">Kalyanjit Hatibaruah</strong> ·{" "}
+                &copy; {new Date().getFullYear()} <strong className="text-emerald-200">Flugelsoft Labs</strong>. All rights reserved.
+              </p>
+            </div>
+            <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-4 text-[11px]">
+              <a
+                href="#tutorial"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setTutorialOpen(true);
+                }}
+                className="hover:text-emerald-300 underline-offset-2 hover:underline"
+              >
+                How to Use (Tutorial)
+              </a>
+              <a
+                href="#proposal-copy"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setActiveTab("proposal");
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                className="hover:text-emerald-300 underline-offset-2 hover:underline"
+              >
+                NESFIC-D-15 Proposal
+              </a>
+              <a
+                href="https://startup.assam.gov.in/nesfic26/problem-statements/nesfic-d-15"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-emerald-300 underline-offset-2 hover:underline"
+              >
+                Assam Startup NESFIC-D-15
+              </a>
+            </nav>
+          </div>
+          <p className="text-[11px] leading-relaxed text-emerald-200/55 border-t border-[#1e3328]/70 pt-3">
+            <strong>Disclaimer:</strong> AranyaPulse is an innovation prototype developed by Flugelsoft Labs for the North East
+            Seva First Innovation Challenge (NESFIC 2026 — Problem Statement D-15). Plantation boundaries, multi-temporal
+            SAR-optical vegetation indices, and biomass/CO2e figures displayed in this demonstration use representative Assam
+            baseline parameters and allometric simulations for evaluation purposes. Official carbon accounting, regulatory
+            reporting, or green-credit issuance requires calibrated ground-truth inventories and formal DFO/ASSAC verification.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }

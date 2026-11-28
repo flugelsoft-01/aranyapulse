@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aranyapulse.pages.dev/sitemap.xml
