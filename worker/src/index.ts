@@ -1,4 +1,4 @@
-import plantationsGeoJson from "../../backend/data/assam_plantations.geojson";
+import plantationsGeoJson from "./plantationsData";
 
 interface Env {
   ASSETS: { fetch: (request: Request) => Promise<Response> };
